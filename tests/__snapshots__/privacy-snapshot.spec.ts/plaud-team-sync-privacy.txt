@@ -1,0 +1,26 @@
+TITLE: NUSX Plaud Team Sync — Privacy Policy
+
+NUSX Plaud Team Sync — Privacy Policy
+
+Last updated: 7 November 2026
+
+NUSX Plaud Team Sync is a Chrome extension for NUSX staff. It copies your own Plaud recordings into the Team files of your NUSX Plaud Team workspace.
+
+What it handles
+Plaud sign-in data. The Plaud workspace token and refresh token that Plaud Web issues to you, your Plaud API region and your current workspace ID. It reads the Plaud sign-in cookie (pld_ut) on plaud.ai to renew access.
+Recording metadata. The list of your Plaud recordings: IDs, names, start times, durations and whether each has a transcript. The extension does not download or read the audio, transcripts or summaries.
+Its own settings and history. The team workspace and folder you chose, sync options, and which recordings it has already shared or asked Plaud to transcribe.
+What it does with it
+Lists your recordings, asks Plaud to transcribe the ones without a transcript, and shares eligible recordings into your team's Team files, using Plaud's own API on your behalf.
+All of this data stays in chrome.storage.local in your Chrome profile.
+It is sent only to Plaud (*.plaud.ai), over HTTPS. It is not sent to NUSX, the developer, or any other third party, and there is no analytics or tracking.
+Sharing and retention
+The extension does not sell or transfer your data, and does not use it for any purpose other than the single purpose above.
+Recordings it shares become visible to all members of your Plaud Team workspace, as with sharing from Plaud Web. Plaud's own privacy policy governs data held by Plaud.
+Removing the extension deletes everything it stored in your browser.
+Contact
+
+NUSX AI & Systems, song.luar@nus.edu.sg.
+
+LINKS:
+song.luar@nus.edu.sg -> mailto:song.luar@nus.edu.sg
