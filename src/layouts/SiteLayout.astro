@@ -1,0 +1,141 @@
+---
+interface Props {
+  title: string
+  description: string
+  layout?: 'hero' | 'article'
+}
+
+const { title, description, layout = 'article' } = Astro.props
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/mascot.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="NUSX Labs projects" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500&display=swap"
+    />
+  </head>
+  <body class={layout}>
+    <header>
+      <a class="home-link" href="/"><img class="logo" src="/nusx-logo.svg" alt="NUSX Labs home" width="112" height="35" /></a>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>labs.nusx.edu.sg</footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --paper: #fbf5ec;
+    --glow: #ffe7c7;
+    --card: #fffdf9;
+    --line: #ead9c2;
+    --ink: #0c2340;
+    --ink-soft: #4a5a70;
+    --accent: #ef7c00;
+    --accent-text: #a34e00;
+    --brand-blue: #003d7c;
+    --link: #0b4fa8;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0b1626;
+      --glow: #1d2f4b;
+      --card: #12223a;
+      --line: #2a3d5a;
+      --ink: #fbf0e0;
+      --ink-soft: #a9b6c8;
+      --accent-text: #ffb366;
+      --link: #9ec5ff;
+      color-scheme: dark;
+    }
+    .logo {
+      filter: invert(1);
+    }
+  }
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0 1.25rem;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background:
+      radial-gradient(ellipse 55% 45% at 50% 46%, var(--glow), transparent 70%),
+      var(--paper);
+    color: var(--ink);
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  body.hero {
+    text-align: center;
+  }
+  body.article {
+    background: var(--paper);
+  }
+  a {
+    color: var(--link);
+  }
+  header {
+    padding-top: clamp(1.5rem, 5vh, 3rem);
+  }
+  .home-link {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+  }
+  .logo {
+    display: block;
+    width: 112px;
+    height: auto;
+  }
+  main {
+    align-self: center;
+    padding-block: 2rem 3rem;
+  }
+  body.article main {
+    align-self: start;
+    width: 100%;
+    max-width: 44rem;
+    margin: 0 auto;
+  }
+  footer {
+    padding-bottom: clamp(1.25rem, 4vh, 2.5rem);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  .draft-tag {
+    display: inline-block;
+    padding: 0.05rem 0.5rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+</style>

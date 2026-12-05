@@ -1,0 +1,21 @@
+---
+import { parseInlineText } from '../lib/inline-text'
+
+interface Props {
+  text: string
+}
+
+const segments = parseInlineText(Astro.props.text)
+---
+
+{
+  segments.map((segment) =>
+    segment.kind === 'strong' ? (
+      <strong>{segment.text}</strong>
+    ) : segment.kind === 'code' ? (
+      <code>{segment.text}</code>
+    ) : (
+      segment.text
+    ),
+  )
+}

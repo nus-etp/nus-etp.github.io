@@ -1,0 +1,97 @@
+---
+import { render } from 'astro:content'
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import { getProjects, privacyPath, type Project } from '../../lib/projects'
+
+export async function getStaticPaths() {
+  const projects = await getProjects()
+  return projects.map((project) => ({ params: { project: project.id }, props: { project } }))
+}
+
+interface Props {
+  project: Project
+}
+
+const { project } = Astro.props
+const { name, summary, kind, audience, status, links, copyReview } = project.data
+const policyPath = privacyPath(project)
+const { Content } = await render(project)
+const statusLabels = { live: 'Live', beta: 'Beta', retired: 'Retired' } as const
+---
+
+<SiteLayout title={`${name} — NUSX Labs`} description={summary}>
+  <article>
+    <p class="back"><a href="/#projects">All projects</a></p>
+    <h1>{name}</h1>
+    <p class="meta">
+      {kind} · {audience} · {statusLabels[status]}
+    </p>
+    {
+      copyReview === 'draft' && (
+        <p class="draft-note">
+          <span class="draft-tag">Draft</span> This description is awaiting review and may change.
+        </p>
+      )
+    }
+    <p class="summary">{summary}</p>
+    <div class="content">
+      <Content />
+    </div>
+    {
+      (links.length > 0 || policyPath) && (
+        <ul class="links">
+          {links.map((link) => (
+            <li>
+              <a href={link.url}>{link.label}</a>
+            </li>
+          ))}
+          {policyPath && (
+            <li>
+              <a href={policyPath}>Privacy policy</a>
+            </li>
+          )}
+        </ul>
+      )
+    }
+  </article>
+</SiteLayout>
+
+<style>
+  .back {
+    margin: 0 0 1.5rem;
+    font-size: 0.9375rem;
+  }
+  h1 {
+    margin: 0;
+    font-family: 'Young Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .meta {
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+  }
+  .draft-note {
+    margin: 1.25rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+  .summary {
+    margin: 1.5rem 0 0;
+    font-size: 1.1875rem;
+  }
+  .content {
+    margin-top: 1rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 2rem 0 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+</style>
