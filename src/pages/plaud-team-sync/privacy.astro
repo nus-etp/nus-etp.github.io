@@ -72,6 +72,10 @@
     color-scheme: light dark;
   }
   body {
+    background-color: #ffffff;
+    background-color: light-dark(#ffffff, #121212);
+    color: #1a1a1a;
+    color: light-dark(#1a1a1a, #ededed);
     font-family: system-ui, sans-serif;
     line-height: 1.6;
     margin: 0;
@@ -90,8 +94,13 @@
       filter: invert(1);
     }
   }
+  a {
+    color: #0b4fa8;
+    color: light-dark(#0b4fa8, #9ec5ff);
+  }
   h1 {
-    color: #ef7c00;
+    color: #b35600;
+    color: light-dark(#b35600, #ef7c00);
     line-height: 1.25;
     margin: 0 0 0.25rem;
   }
