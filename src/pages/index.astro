@@ -61,6 +61,7 @@
 
       <h1>Coming Soon</h1>
       <p>NUSX Labs is cooking<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></p>
+      <a class="serving" href="/hermenaut/">Now serving: <strong>Hermenaut</strong> <span aria-hidden="true">&rarr;</span></a>
     </main>
 
     <footer>labs.nusx.edu.sg</footer>
@@ -151,6 +152,25 @@
     margin: 0.875rem 0 0;
     font-size: clamp(1.0625rem, 2.4vw, 1.25rem);
     color: var(--ink-soft);
+  }
+  .serving {
+    display: inline-block;
+    margin-top: 1.75rem;
+    padding: 0.625rem 1.125rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background-color 150ms ease;
+  }
+  .serving:hover,
+  .serving:focus-visible {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  .serving:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .dots span {
     display: inline-block;

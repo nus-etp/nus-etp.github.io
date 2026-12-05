@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 
 const siteOrigin = 'https://labs.nusx.edu.sg'
+const pathsServedByOtherRepositories = ['/hermenaut/']
 const distDirectory = resolve(process.argv[2] ?? 'dist')
 const referencePattern = /\s(?:href|src)\s*=\s*["']([^"']+)["']/gi
 const srcsetPattern = /\ssrcset\s*=\s*["']([^"']+)["']/gi
@@ -71,6 +72,7 @@ function checkSite() {
         continue
       }
       if (targetUrl.origin !== siteOrigin) continue
+      if (pathsServedByOtherRepositories.some((prefix) => targetUrl.pathname.startsWith(prefix))) continue
       checkedCount += 1
       const targetFile = resolveTargetFile(targetUrl.pathname)
       if (!targetFile) {
