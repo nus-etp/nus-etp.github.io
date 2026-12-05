@@ -7,6 +7,8 @@ interface Props {
 
 const { title, description, layout = 'article' } = Astro.props
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
+const fontDisplay = layout === 'hero' ? 'swap' : 'optional'
+const fontStylesheetUrl = `https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500&display=${fontDisplay}`
 ---
 
 <!doctype html>
@@ -22,10 +24,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
     <link rel="sitemap" href="/sitemap.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500&display=swap"
-    />
+    <link rel="stylesheet" href={fontStylesheetUrl} />
   </head>
   <body class={layout}>
     <header>
